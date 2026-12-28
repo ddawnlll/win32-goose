@@ -38,6 +38,8 @@ c_sources_windows = [
     "src/win32_system_admin.c",
 ||||||| aae9337
     "src/win32_input_dev.c",
+||||||| aae9337
+    "src/win32_print_font.c",
 ];
 c_include = ["include"];
 c_libs_windows = [

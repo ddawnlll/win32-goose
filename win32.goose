@@ -38,6 +38,8 @@ import process_sec;
 import system_admin;
 ||||||| aae9337
 import input_dev;
+||||||| aae9337
+import print_font;
 
 // --- Thin C shim bindings (src/win32_shim.c) --------------------------------
 

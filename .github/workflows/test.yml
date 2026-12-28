@@ -60,3 +60,10 @@ jobs:
       - name: Run input_dev lane test
         shell: pwsh
         run: .\input_dev_test.exe
+||||||| aae9337
+      - name: Build print_font lane test
+        shell: pwsh
+        run: goose build -o print_font_test.exe test/win32_print_font_test.goose
+      - name: Run print_font lane test
+        shell: pwsh
+        run: .\print_font_test.exe
