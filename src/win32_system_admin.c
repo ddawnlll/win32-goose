@@ -267,7 +267,7 @@ uint8_t w32_adm_get_locale_string(uint32_t lcid, uint32_t lct_name_type, gs_rref
 }
 
 uint8_t w32_adm_get_locale_english_language(uint32_t lcid, gs_rref out) {
-    return adm_locale_string_impl((DWORD)lcid, (DWORD)LOCALE_SENGLISHLANGUAGE, out);
+    return adm_locale_string_impl((DWORD)lcid, (DWORD)0x0002 /* LOCALE_SENGLISHLANGUAGE */, out);
 }
 
 uint32_t w32_adm_user_lang_id(void) {
@@ -392,7 +392,7 @@ uint8_t w32_adm_task_scheduler_task_count(int32_t *out_count) {
     int com_owned = adm_com_init();
     ITaskService *svc = NULL;
     ITaskFolder *folder = NULL;
-    ITaskCollection *tasks = NULL;
+    void *tasks = NULL; /* ITaskCollection (SDK header name quirk); accessed via vtbl */
     BSTR path = NULL;
     LONG count = 0;
     HRESULT hr;
@@ -423,7 +423,10 @@ uint8_t w32_adm_task_scheduler_task_count(int32_t *out_count) {
     hr = folder->lpVtbl->GetTasks(folder, 0, &tasks);
     if (hr != S_OK || !tasks) goto done;
 
-    hr = tasks->lpVtbl->Count(tasks, &count);
+    {
+        typedef HRESULT (STDMETHODCALLTYPE *pfn_TC_Count)(void *, LONG *);
+        hr = ((pfn_TC_Count)adm_com_vtbl(tasks)[3])(tasks, &count);
+    }
     if (hr != S_OK) goto done;
     if (out_count) *out_count = (int32_t)count;
     ok = 1;
@@ -465,7 +468,7 @@ uint8_t w32_adm_wmi_process_names(gs_rref out) {
     namespace_bstr = adm_bstr_from_wide(L"ROOT\\CIMV2");
     if (!namespace_bstr) goto done;
     hr = locator->lpVtbl->ConnectServer(
-        locator, namespace_bstr, NULL, NULL, NULL, 0, NULL, &svc
+        locator, namespace_bstr, NULL, NULL, NULL, 0, NULL, NULL, &svc
     );
     if (hr != S_OK || !svc) goto done;
 
