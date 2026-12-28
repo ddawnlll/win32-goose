@@ -74,3 +74,10 @@ jobs:
       - name: Run shell_ole lane test
         shell: pwsh
         run: .\shell_ole_test.exe
+||||||| aae9337
+      - name: Build crypto lane test
+        shell: pwsh
+        run: goose build -o crypto_test.exe test/win32_crypto_test.goose
+      - name: Run crypto lane test
+        shell: pwsh
+        run: .\crypto_test.exe

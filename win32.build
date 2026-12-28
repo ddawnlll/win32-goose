@@ -42,6 +42,8 @@ c_sources_windows = [
     "src/win32_print_font.c",
 ||||||| aae9337
     "src/win32_shell_ole.c",
+||||||| aae9337
+    "src/win32_crypto.c",
 ];
 c_include = ["include"];
 c_libs_windows = [

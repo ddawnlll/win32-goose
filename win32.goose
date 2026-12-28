@@ -42,6 +42,8 @@ import input_dev;
 import print_font;
 ||||||| aae9337
 import shell_ole;
+||||||| aae9337
+import crypto;
 
 // --- Thin C shim bindings (src/win32_shim.c) --------------------------------
 
