@@ -188,14 +188,14 @@ typedef struct {
 } w32_pf_font_ctx;
 
 static int CALLBACK w32_pf_enum_font_cb(
-    const ENUMLOGFONTEXW *elfe, const NEWTEXTMETRICEXW *ntme, DWORD font_type, LPARAM lparam
+    const LOGFONTW *elfe, const TEXTMETRICW *ntme, DWORD font_type, LPARAM lparam
 ) {
     (void)ntme;
     (void)font_type;
     w32_pf_font_ctx *ctx = (w32_pf_font_ctx *)(uintptr_t)lparam;
     if (!ctx || !elfe) return 0;
     if (ctx->count >= W32_PF_MAX_FONT_FAMILIES) return 0;
-    const wchar_t *face = elfe->elfLogFont.lfFaceName;
+    const wchar_t *face = elfe->lfFaceName;
     if (face[0] == L'\0') return 1;
     if (!w32_append_wide_as_utf8(face, -1, ctx->out)) return 0;
     {
