@@ -32,3 +32,11 @@ jobs:
       - name: Run Win32 test suite
         shell: pwsh
         run: .\win32_test.exe
+
+      - name: Build input_dev lane test
+        shell: pwsh
+        run: goose build -o input_dev_test.exe test/win32_input_dev_test.goose
+
+      - name: Run input_dev lane test
+        shell: pwsh
+        run: .\input_dev_test.exe
