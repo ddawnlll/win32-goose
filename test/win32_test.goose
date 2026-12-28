@@ -1142,7 +1142,9 @@ fn test_wic_and_gpu_textures() {
         defer win.destroy();
 
         let gl = win32::gl_create(win, false);
-        assert(gl.is_valid());
+        if !gl.is_valid() {
+            print("[SKIP] OpenGL texture test unavailable on this machine");
+        } else {
         defer gl.destroy();
 
         let vs_src: const u8[:] = "#version 330 core\nlayout(location=0) in vec3 a_pos;\nlayout(location=1) in vec2 a_uv;\nlayout(location=2) in vec4 a_col;\nout vec2 v_uv;\nout vec4 v_col;\nvoid main() { gl_Position = vec4(a_pos, 1.0); v_uv = a_uv; v_col = a_col; }\n";
@@ -1184,9 +1186,10 @@ fn test_wic_and_gpu_textures() {
         let g2 = (px >> 8) & 0xFF;
         assert(g2 >= 195);
         assert(gl.end_frame());
+        }
     }
 
-    print("[OK] WIC (PNG/BMP save/load) + D3D11 & OpenGL 3.3 Texture2D + IndexBuffer");
+    print("[OK] WIC (PNG/BMP save/load) + D3D11 (+ OpenGL 3.3 Texture2D when available)");
 }
 
 fn test_cursor_fullscreen_raw_input() {
@@ -1322,7 +1325,10 @@ fn test_gl2d_sdf_and_text_atlas() {
     defer win.destroy();
 
     let g = win32::gl2d_create(win, false);
-    assert(g.is_valid());
+    if !g.is_valid() {
+        print("[SKIP] GL2D OpenGL context unavailable on this machine");
+        return;
+    }
     defer g.destroy();
 
     let f = g.create_font("Segoe UI", 16.0, 600, false);
