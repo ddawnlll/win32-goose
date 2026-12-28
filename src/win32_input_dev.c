@@ -216,7 +216,7 @@ uint8_t w32_in_raw_device_type(uint32_t index, uint32_t *out_type) {
     DWORD dtype = 0;
     UINT size = sizeof(dtype);
     SetLastError(0);
-    UINT got = GetRawInputDeviceInfoW(hdev, RIDI_DEVICETYPE, &dtype, &size);
+    UINT got = GetRawInputDeviceInfoW(hdev, 0x20000002u /* RIDI_DEVICETYPE */, &dtype, &size);
     if (got == (UINT)-1) return 0;
     *out_type = (uint32_t)dtype;
     return 1;
