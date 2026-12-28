@@ -6,6 +6,10 @@
 #include <wincrypt.h>
 #include <wincred.h>
 
+#ifndef NT_SUCCESS
+#define NT_SUCCESS(Status) (((NTSTATUS)(Status)) >= 0)
+#endif
+
 /* ---- Lazy BCrypt table (bcrypt.dll) --------------------------------------- */
 
 typedef NTSTATUS (WINAPI *pfn_BCryptOpenAlgorithmProvider)(BCRYPT_ALG_HANDLE *, LPCWSTR, LPCWSTR, DWORD);
