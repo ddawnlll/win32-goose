@@ -211,6 +211,23 @@ typedef struct {
     uint8_t truncated;
 } w32_http_async_meta;
 
+/* process_sec lane */
+typedef struct {
+    uint32_t code;
+    uint32_t pid;
+    uint32_t tid;
+    uint64_t addr;
+} w32_debug_event;
+
+/* input_dev lane */
+typedef struct {
+    uint32_t kind;
+    uint32_t vk_or_button;
+    int32_t x;
+    int32_t y;
+    uint32_t flags;
+} w32_hook_event;
+
 #pragma pack(pop)
 
 /* DPI awareness (Per-Monitor V2 when available). */
