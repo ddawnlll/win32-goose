@@ -32,3 +32,11 @@ jobs:
       - name: Run Win32 test suite
         shell: pwsh
         run: .\win32_test.exe
+
+      - name: Build print_font lane test
+        shell: pwsh
+        run: goose build -o print_font_test.exe test/win32_print_font_test.goose
+
+      - name: Run print_font lane test
+        shell: pwsh
+        run: .\print_font_test.exe
