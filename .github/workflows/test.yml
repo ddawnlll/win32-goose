@@ -32,3 +32,11 @@ jobs:
       - name: Run Win32 test suite
         shell: pwsh
         run: .\win32_test.exe
+
+      - name: Build crypto lane test
+        shell: pwsh
+        run: goose build -o crypto_test.exe test/win32_crypto_test.goose
+
+      - name: Run crypto lane test
+        shell: pwsh
+        run: .\crypto_test.exe
