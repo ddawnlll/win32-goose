@@ -25,6 +25,10 @@ jobs:
           echo "$gooseDir" >> $env:GITHUB_PATH
           & "$gooseDir\goose.exe" --version
 
+      - name: Build Win32 test suite
+        shell: pwsh
+        run: goose build -o win32_test.exe test/win32_test.goose
+
       - name: Run Win32 test suite
         shell: pwsh
-        run: goose run test/win32_test.goose
+        run: .\win32_test.exe
