@@ -36,6 +36,8 @@ import async_io;
 import process_sec;
 ||||||| aae9337
 import system_admin;
+||||||| aae9337
+import input_dev;
 
 // --- Thin C shim bindings (src/win32_shim.c) --------------------------------
 
