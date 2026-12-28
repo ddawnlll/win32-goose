@@ -388,6 +388,12 @@ uint8_t w32_adm_get_file_version(
 
 /* ---- Task Scheduler (COM, ole32) ----------------------------------------- */
 
+/* Local GUID constants (INITGUID not used; avoids ole32 lib symbol refs). */
+static const GUID adm_CLSID_TaskScheduler =
+    { 0x148BD697, 0xA2D6, 0x47FC, { 0x8F, 0xDB, 0x99, 0xE5, 0xA5, 0xD5, 0x5F, 0xEC } };
+static const GUID adm_IID_ITaskService =
+    { 0x2FABA594, 0x67F4, 0x4141, { 0xAE, 0x3C, 0x90, 0xFA, 0xD9, 0xE9, 0x84, 0xF5 } };
+
 uint8_t w32_adm_task_scheduler_task_count(int32_t *out_count) {
     int com_owned = adm_com_init();
     ITaskService *svc = NULL;
@@ -400,7 +406,7 @@ uint8_t w32_adm_task_scheduler_task_count(int32_t *out_count) {
     int i;
 
     if (com_owned < 0) return 0;
-    hr = CoCreateInstance(&CLSID_TaskScheduler, NULL, CLSCTX_INPROC_SERVER, &IID_ITaskService, (void **)&svc);
+    hr = CoCreateInstance(&adm_CLSID_TaskScheduler, NULL, CLSCTX_INPROC_SERVER, &adm_IID_ITaskService, (void **)&svc);
     if (hr != S_OK || !svc) goto done;
 
     {
