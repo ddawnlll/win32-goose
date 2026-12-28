@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "goose.h"
 
+uint8_t w32_adm_close_service_handle(uint64_t handle);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

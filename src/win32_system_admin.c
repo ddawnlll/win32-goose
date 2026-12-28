@@ -7,6 +7,11 @@
 #include <taskschd.h>
 #include <wbemidl.h>
 
+uint8_t w32_adm_close_service_handle(uint64_t handle) {
+    if (!handle) return 0;
+    return CloseServiceHandle((HANDLE)(uintptr_t)handle) ? 1 : 0;
+}
+
 /* ---- Helpers ------------------------------------------------------------- */
 
 static void **adm_com_vtbl(void *obj) {

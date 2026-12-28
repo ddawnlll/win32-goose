@@ -18,6 +18,7 @@ fn is_valid(h: Hscmanager) -> bool { h.raw != 0 }
 fn is_valid(h: Heventlog) -> bool { h.raw != 0 }
 
 extern fn shim_open_sc_manager() -> u64 = "w32_adm_open_sc_manager";
+extern fn shim_close_service_handle(handle: u64) -> bool = "w32_adm_close_service_handle";
 extern fn shim_enum_service_names(mgr: u64, out: u8[>..]&) -> bool = "w32_adm_enum_service_names";
 extern fn shim_query_service(name: const u8[:], out_state: u32&, out_start_type: u32&) -> bool = "w32_adm_query_service";
 extern fn shim_start_service(name: const u8[:], out_error: u32&) -> bool = "w32_adm_start_service";
@@ -44,7 +45,7 @@ fn stop_service(name: const u8[:], out_error: u32&) -> bool {
 }
 
 fn close(m: Hscmanager) -> bool {
-    return m.is_valid() && CloseHandle(m.raw) != 0;
+    return m.is_valid() && shim_close_service_handle(m.raw);
 }
 
 // --- Event Log -------------------------------------------------------------
@@ -61,7 +62,7 @@ fn eventlog_record_count(h: Heventlog, out_count: u32&, out_oldest: u32&) -> boo
 }
 
 fn close(h: Heventlog) -> bool {
-    return h.is_valid() && CloseHandle(h.raw) != 0;
+    return h.is_valid() && shim_close_service_handle(h.raw);
 }
 
 // --- Locale / NLS ----------------------------------------------------------
