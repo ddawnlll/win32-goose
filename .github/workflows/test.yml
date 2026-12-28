@@ -46,3 +46,10 @@ jobs:
       - name: Run process_sec lane test
         shell: pwsh
         run: .\process_sec_test.exe
+||||||| aae9337
+      - name: Build system_admin lane test
+        shell: pwsh
+        run: goose build -o system_admin_test.exe test/win32_system_admin_test.goose
+      - name: Run system_admin lane test
+        shell: pwsh
+        run: .\system_admin_test.exe

@@ -34,6 +34,8 @@ import webview;
 import async_io;
 ||||||| aae9337
 import process_sec;
+||||||| aae9337
+import system_admin;
 
 // --- Thin C shim bindings (src/win32_shim.c) --------------------------------
 

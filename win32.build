@@ -34,6 +34,8 @@ c_sources_windows = [
     "src/win32_async_io.c",
 ||||||| aae9337
     "src/win32_process_sec.c",
+||||||| aae9337
+    "src/win32_system_admin.c",
 ];
 c_include = ["include"];
 c_libs_windows = [
