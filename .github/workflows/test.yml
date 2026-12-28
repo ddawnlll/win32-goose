@@ -32,3 +32,11 @@ jobs:
       - name: Run Win32 test suite
         shell: pwsh
         run: .\win32_test.exe
+
+      - name: Build async_io lane test
+        shell: pwsh
+        run: goose build -o async_io_test.exe test/win32_async_io_test.goose
+
+      - name: Run async_io lane test
+        shell: pwsh
+        run: .\async_io_test.exe
