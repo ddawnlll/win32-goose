@@ -25,6 +25,27 @@ static ULONG so_com_release(void *obj) {
     return ((pfn_Release)so_com_vtbl(obj)[2])(obj);
 }
 
+/* SysFreeString via lazy oleaut32 (not in c_libs_windows). */
+typedef void (WINAPI *pfn_SysFreeString)(BSTR);
+static pfn_SysFreeString so_sys_free_string_fn(void) {
+    static pfn_SysFreeString fn = NULL;
+    static int tried = 0;
+    HMODULE mod;
+    if (tried) return fn;
+    tried = 1;
+    mod = LoadLibraryW(L"oleaut32.dll");
+    if (mod) fn = (pfn_SysFreeString)(uintptr_t)GetProcAddress(mod, "SysFreeString");
+    return fn;
+}
+static void so_bstr_free(BSTR b) {
+    pfn_SysFreeString fn;
+    if (!b) return;
+    fn = so_sys_free_string_fn();
+    if (fn) { fn(b); return; }
+    /* Fallback: SysAllocString layout has a 4-byte byte-length prefix. */
+    HeapFree(GetProcessHeap(), 0, (void *)(((size_t *)b) - 1));
+}
+
 static const GUID SO_IID_IUnknown =
     { 0x00000000, 0x0000, 0x0000, { 0xc0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x46 } };
 static const GUID SO_IID_IDropTarget =
@@ -423,7 +444,7 @@ static uint8_t so_uia_try_root_name(void *root, gs_rref out) {
         hr = ((pfn_SO_UiaGetCurrentName)so_com_vtbl(root)[SO_UIA_ELEMENT_GET_CURRENT_NAME_SLOT])(root, &name);
         if (SUCCEEDED(hr) && name) {
             ok = w32_append_wide_as_utf8(name, -1, out);
-            SysFreeString(name);
+            so_bstr_free(name);
             name = NULL;
         }
     } __except (EXCEPTION_EXECUTE_HANDLER) {
@@ -435,7 +456,7 @@ static uint8_t so_uia_try_root_name(void *root, gs_rref out) {
     hr = ((pfn_SO_UiaGetCurrentName)so_com_vtbl(root)[SO_UIA_ELEMENT_GET_CURRENT_NAME_SLOT])(root, &name);
     if (SUCCEEDED(hr) && name) {
         ok = w32_append_wide_as_utf8(name, -1, out);
-        SysFreeString(name);
+        so_bstr_free(name);
     }
 #endif
     (void)hr;
