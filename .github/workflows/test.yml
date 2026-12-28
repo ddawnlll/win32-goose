@@ -36,48 +36,55 @@ jobs:
       - name: Build async_io lane test
         shell: pwsh
         run: goose build -o async_io_test.exe test/win32_async_io_test.goose
+
       - name: Run async_io lane test
         shell: pwsh
         run: .\async_io_test.exe
-||||||| aae9337
+
       - name: Build process_sec lane test
         shell: pwsh
         run: goose build -o process_sec_test.exe test/win32_process_sec_test.goose
+
       - name: Run process_sec lane test
         shell: pwsh
         run: .\process_sec_test.exe
-||||||| aae9337
+
       - name: Build system_admin lane test
         shell: pwsh
         run: goose build -o system_admin_test.exe test/win32_system_admin_test.goose
+
       - name: Run system_admin lane test
         shell: pwsh
         run: .\system_admin_test.exe
-||||||| aae9337
+
       - name: Build input_dev lane test
         shell: pwsh
         run: goose build -o input_dev_test.exe test/win32_input_dev_test.goose
+
       - name: Run input_dev lane test
         shell: pwsh
         run: .\input_dev_test.exe
-||||||| aae9337
+
       - name: Build print_font lane test
         shell: pwsh
         run: goose build -o print_font_test.exe test/win32_print_font_test.goose
+
       - name: Run print_font lane test
         shell: pwsh
         run: .\print_font_test.exe
-||||||| aae9337
+
       - name: Build shell_ole lane test
         shell: pwsh
         run: goose build -o shell_ole_test.exe test/win32_shell_ole_test.goose
+
       - name: Run shell_ole lane test
         shell: pwsh
         run: .\shell_ole_test.exe
-||||||| aae9337
+
       - name: Build crypto lane test
         shell: pwsh
         run: goose build -o crypto_test.exe test/win32_crypto_test.goose
+
       - name: Run crypto lane test
         shell: pwsh
         run: .\crypto_test.exe

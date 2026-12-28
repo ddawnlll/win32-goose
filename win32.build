@@ -32,17 +32,11 @@ c_sources_windows = [
     "src/win32_wic.c",
     "src/win32_webview.c",
     "src/win32_async_io.c",
-||||||| aae9337
     "src/win32_process_sec.c",
-||||||| aae9337
     "src/win32_system_admin.c",
-||||||| aae9337
     "src/win32_input_dev.c",
-||||||| aae9337
     "src/win32_print_font.c",
-||||||| aae9337
     "src/win32_shell_ole.c",
-||||||| aae9337
     "src/win32_crypto.c",
 ];
 c_include = ["include"];

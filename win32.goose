@@ -32,17 +32,11 @@ import video;
 import wic;
 import webview;
 import async_io;
-||||||| aae9337
 import process_sec;
-||||||| aae9337
 import system_admin;
-||||||| aae9337
 import input_dev;
-||||||| aae9337
 import print_font;
-||||||| aae9337
 import shell_ole;
-||||||| aae9337
 import crypto;
 
 // --- Thin C shim bindings (src/win32_shim.c) --------------------------------

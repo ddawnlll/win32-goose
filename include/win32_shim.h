@@ -4,8 +4,6 @@
 #include <stdint.h>
 #include "goose.h"
 
-uint8_t w32_adm_close_service_handle(uint64_t handle);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -213,23 +211,6 @@ typedef struct {
     uint8_t truncated;
 } w32_http_async_meta;
 
-/* process_sec lane */
-typedef struct {
-    uint32_t code;
-    uint32_t pid;
-    uint32_t tid;
-    uint64_t addr;
-} w32_debug_event;
-
-||||||| aae9337
-/* input_dev lane */
-typedef struct {
-    uint32_t kind;
-    uint32_t vk_or_button;
-    int32_t x;
-    int32_t y;
-    uint32_t flags;
-} w32_hook_event;
 #pragma pack(pop)
 
 /* DPI awareness (Per-Monitor V2 when available). */
@@ -823,7 +804,7 @@ uint64_t w32_aio_create_file_async(w32_bytes path);
 uint8_t w32_aio_async_write(uint64_t hfile, int64_t offset, w32_bytes data, uint32_t *out_written);
 uint8_t w32_aio_async_read(uint64_t hfile, int64_t offset, w32_mut_bytes buf, uint32_t *out_read);
 
-||||||| aae9337
+
 /* process_sec lane (src/win32_process_sec.c) */
 uint64_t w32_open_process(uint32_t access, uint32_t pid);
 uint8_t w32_read_process_memory(uint64_t hproc, uint64_t addr, w32_mut_bytes buf, uint32_t *out_read);
@@ -839,7 +820,11 @@ uint8_t w32_token_is_elevated(uint64_t token, uint8_t *out_elevated);
 int32_t w32_enable_token_privilege(uint64_t token, w32_bytes name, uint8_t enable);
 uint8_t w32_get_file_owner(w32_bytes path, gs_rref out);
 uint8_t w32_get_security_descriptor_size(w32_bytes path, uint32_t *out_size);
-||||||| aae9337
+
+
+uint8_t w32_adm_close_service_handle(uint64_t handle);
+
+
 /* system_admin lane (src/win32_system_admin.c) */
 uint64_t w32_adm_open_sc_manager(void);
 uint8_t w32_adm_enum_service_names(uint64_t mgr, gs_rref out);
@@ -856,7 +841,8 @@ uint8_t w32_adm_get_timezone_standard_name(gs_rref out);
 uint8_t w32_adm_get_file_version(w32_bytes path, uint32_t *out_major, uint32_t *out_minor, uint32_t *out_build, uint32_t *out_revision);
 uint8_t w32_adm_task_scheduler_task_count(int32_t *out_count);
 uint8_t w32_adm_wmi_process_names(gs_rref out);
-||||||| aae9337
+
+
 /* input_dev lane (src/win32_input_dev.c) */
 uint8_t w32_in_install_keyboard_hook(void);
 uint8_t w32_in_install_mouse_hook(void);
@@ -874,7 +860,8 @@ uint8_t w32_in_touch_supported(void);
 uint8_t w32_in_bluetooth_radio_count(uint32_t *out_count);
 uint8_t w32_in_camera_count(uint32_t *out_count);
 uint8_t w32_in_camera_name(uint32_t index, gs_rref out);
-||||||| aae9337
+
+
 /* print_font lane (src/win32_print_font.c) */
 uint8_t w32_pf_printer_count(uint32_t *out_count);
 uint8_t w32_pf_printer_name_at(int32_t index, gs_rref out);
@@ -895,7 +882,8 @@ uint8_t w32_pf_bit_blt(
 );
 uint8_t w32_pf_pat_blt(uint64_t hdc, int32_t x, int32_t y, int32_t w, int32_t h, uint32_t rop);
 uint8_t w32_pf_select_font(uint64_t hdc, uint64_t hfont, uint64_t *out_prev);
-||||||| aae9337
+
+
 /* shell_ole lane (src/win32_shell_ole.c) */
 uint8_t w32_co_initialize(void);
 void w32_co_uninitialize(void);
@@ -911,7 +899,8 @@ uint64_t w32_imm_get_context(uint64_t hwnd);
 uint8_t w32_imm_release_context(uint64_t hwnd, uint64_t ctx);
 uint8_t w32_imm_get_open_status(uint64_t ctx);
 uint8_t w32_imm_set_open_status(uint64_t ctx, uint8_t open_status);
-||||||| aae9337
+
+
 /* crypto lane (src/win32_crypto.c) */
 uint8_t w32_hash_sha256(w32_bytes data, gs_rref out);
 uint8_t w32_hash_sha1(w32_bytes data, gs_rref out);
@@ -925,6 +914,8 @@ uint8_t w32_cert_store_close(uint64_t store);
 uint8_t w32_cred_set(w32_bytes target, w32_bytes user, w32_bytes password);
 uint8_t w32_cred_get(w32_bytes target, gs_rref out);
 uint8_t w32_cred_delete(w32_bytes target, uint32_t cred_type);
+
+
 #ifdef __cplusplus
 }
 #endif
