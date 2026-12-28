@@ -32,6 +32,8 @@ import video;
 import wic;
 import webview;
 import async_io;
+||||||| aae9337
+import process_sec;
 
 // --- Thin C shim bindings (src/win32_shim.c) --------------------------------
 

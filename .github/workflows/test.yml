@@ -36,7 +36,13 @@ jobs:
       - name: Build async_io lane test
         shell: pwsh
         run: goose build -o async_io_test.exe test/win32_async_io_test.goose
-
       - name: Run async_io lane test
         shell: pwsh
         run: .\async_io_test.exe
+||||||| aae9337
+      - name: Build process_sec lane test
+        shell: pwsh
+        run: goose build -o process_sec_test.exe test/win32_process_sec_test.goose
+      - name: Run process_sec lane test
+        shell: pwsh
+        run: .\process_sec_test.exe
