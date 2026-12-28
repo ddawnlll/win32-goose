@@ -494,6 +494,7 @@ uint8_t w32_adm_wmi_process_names(gs_rref out) {
     if (hr != S_OK || !enumerator) goto done;
 
     ok = 1;
+    int appended_any = 0;
     for (iter = 0; iter < 8192; iter++) {
         IWbemClassObject *obj = NULL;
         ULONG returned = 0;
@@ -512,7 +513,7 @@ uint8_t w32_adm_wmi_process_names(gs_rref out) {
             name_bstr = NULL;
             if (ghr == S_OK && v.vt == VT_BSTR && v.bstrVal) {
                 if (!w32_append_wide_as_utf8(v.bstrVal, -1, out)) ok = 0;
-                else gs_bld_append(out, (const uint8_t *)"\n", 1);
+                else { gs_bld_append(out, (const uint8_t *)"\n", 1); appended_any = 1; }
                 adm_bstr_free_com(v.bstrVal);
                 v.bstrVal = NULL;
             }
@@ -531,5 +532,7 @@ done:
     if (svc) adm_com_release(svc);
     if (locator) adm_com_release(locator);
     if (com_owned == 1) CoUninitialize();
-    return ok;
+    /* Report failure when the query yielded no rows (e.g. restricted CI
+       session) so callers can [SKIP] instead of seeing an empty success. */
+    return (ok && appended_any) ? 1 : 0;
 }
