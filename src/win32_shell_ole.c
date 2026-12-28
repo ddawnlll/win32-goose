@@ -134,11 +134,10 @@ static HRESULT STDMETHODCALLTYPE so_drop_drag_enter(
 }
 
 static HRESULT STDMETHODCALLTYPE so_drop_drag_over(
-    IDropTarget *self, IDataObject *data_object, DWORD key_state,
+    IDropTarget *self, DWORD key_state,
     POINTL point, DWORD *effect
 ) {
     (void)self;
-    (void)data_object;
     (void)key_state;
     (void)point;
     if (effect) *effect = SO_DROPEFFECT_COPY;
