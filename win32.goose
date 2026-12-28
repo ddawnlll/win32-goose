@@ -40,6 +40,8 @@ import system_admin;
 import input_dev;
 ||||||| aae9337
 import print_font;
+||||||| aae9337
+import shell_ole;
 
 // --- Thin C shim bindings (src/win32_shim.c) --------------------------------
 

@@ -67,3 +67,10 @@ jobs:
       - name: Run print_font lane test
         shell: pwsh
         run: .\print_font_test.exe
+||||||| aae9337
+      - name: Build shell_ole lane test
+        shell: pwsh
+        run: goose build -o shell_ole_test.exe test/win32_shell_ole_test.goose
+      - name: Run shell_ole lane test
+        shell: pwsh
+        run: .\shell_ole_test.exe

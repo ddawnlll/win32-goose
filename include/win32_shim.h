@@ -895,6 +895,22 @@ uint8_t w32_pf_bit_blt(
 );
 uint8_t w32_pf_pat_blt(uint64_t hdc, int32_t x, int32_t y, int32_t w, int32_t h, uint32_t rop);
 uint8_t w32_pf_select_font(uint64_t hdc, uint64_t hfont, uint64_t *out_prev);
+||||||| aae9337
+/* shell_ole lane (src/win32_shell_ole.c) */
+uint8_t w32_co_initialize(void);
+void w32_co_uninitialize(void);
+uint8_t w32_register_drop_target(uint64_t hwnd);
+uint8_t w32_revoke_drop_target(uint64_t hwnd);
+uint8_t w32_poll_drop_file(int32_t *out_x, int32_t *out_y, gs_rref out_path);
+uint8_t w32_assoc_query_open_command(w32_bytes ext, gs_rref out);
+uint8_t w32_is_user_admin(void);
+uint8_t w32_cmdline_to_argv(int32_t *out_count, gs_rref out_args);
+uint8_t w32_uia_available(void);
+uint8_t w32_uia_root_name(gs_rref out);
+uint64_t w32_imm_get_context(uint64_t hwnd);
+uint8_t w32_imm_release_context(uint64_t hwnd, uint64_t ctx);
+uint8_t w32_imm_get_open_status(uint64_t ctx);
+uint8_t w32_imm_set_open_status(uint64_t ctx, uint8_t open_status);
 #ifdef __cplusplus
 }
 #endif
