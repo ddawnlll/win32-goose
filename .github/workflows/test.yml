@@ -32,3 +32,11 @@ jobs:
       - name: Run Win32 test suite
         shell: pwsh
         run: .\win32_test.exe
+
+      - name: Build system_admin lane test
+        shell: pwsh
+        run: goose build -o system_admin_test.exe test/win32_system_admin_test.goose
+
+      - name: Run system_admin lane test
+        shell: pwsh
+        run: .\system_admin_test.exe
