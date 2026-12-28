@@ -420,7 +420,7 @@ uint8_t w32_adm_task_scheduler_task_count(int32_t *out_count) {
     path = NULL;
     if (hr != S_OK || !folder) goto done;
 
-    hr = folder->lpVtbl->GetTasks(folder, 0, &tasks);
+    hr = folder->lpVtbl->GetTasks(folder, 0, (IRegisteredTaskCollection **)&tasks);
     if (hr != S_OK || !tasks) goto done;
 
     {
