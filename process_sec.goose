@@ -68,7 +68,7 @@ extern fn shim_write_process_memory(hproc: u64, addr: u64, data: const u8[:], ou
 
 extern fn debug_active_process(pid: u32) -> bool = "w32_debug_active_process";
 extern fn debug_stop_process(pid: u32) -> bool = "w32_debug_stop_process";
-extern fn wait_debug_event(timeout_ms: u32 = 0, out: DebugEventInfo&) -> bool = "w32_wait_debug_event";
+extern fn wait_debug_event(timeout_ms: u32, out: DebugEventInfo&) -> bool = "w32_wait_debug_event";
 
 extern fn shim_create_job_object(name: const u8[:]) -> u64 = "w32_create_job_object";
 extern fn shim_assign_process_to_job(job: u64, hproc: u64) -> bool = "w32_assign_process_to_job";
